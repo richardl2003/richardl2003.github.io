@@ -1,6 +1,6 @@
 @use "./base.scss";
 
-.page.layout-no-sidebars {
+.page[data-frame="full-width"] {
   max-width: 100%;
 
   > #quartz-body {
@@ -31,7 +31,7 @@
   }
 }
 
-.page.layout-no-sidebars .page-header > header {
+.page[data-frame="full-width"] .page-header > header {
   margin: 0;
   padding: 0.7rem 0 0.65rem;
   border-bottom: 1px solid color-mix(in srgb, var(--lightgray) 88%, transparent);
@@ -167,7 +167,7 @@ label {
   }
 }
 
-.page.layout-no-sidebars .page-header .popover-hint {
+.page[data-frame="full-width"] .page-header .popover-hint {
   width: 100%;
   max-width: 100ch;
   margin-left: auto;
@@ -175,7 +175,7 @@ label {
   padding-top: 3rem;
 }
 
-body[data-slug="index"] .page.layout-no-sidebars .page-header .popover-hint {
+body[data-slug="index"] .page[data-frame="full-width"] .page-header .popover-hint {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4rem 2.5rem;
@@ -186,8 +186,6 @@ body[data-slug="index"] .page.layout-no-sidebars .page-header .popover-hint {
   }
 }
 
-body[data-slug="index"] .home-intro,
-body[data-slug="index"] .featured-writing,
 body[data-slug="index"] .newsletter-panel {
   grid-column: 1 / -1;
 }
@@ -197,12 +195,7 @@ body[data-slug="index"] .writing-section {
   padding-top: 0;
 }
 
-.home-intro {
-  max-width: 64rem;
-}
-
-.section-label,
-.home-intro__eyebrow {
+.section-label {
   margin: 0 0 0.8rem;
   color: var(--darkgray);
   font-size: 0.85rem;
@@ -210,38 +203,6 @@ body[data-slug="index"] .writing-section {
   letter-spacing: 0.12em;
 }
 
-.home-intro__title {
-  margin: 0;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.home-intro__dek {
-  max-width: 40rem;
-  margin: 1rem 0 0;
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  color: var(--darkgray);
-}
-
-.home-intro__subdek {
-  max-width: 40rem;
-  margin: 1rem 0 0;
-  font-size: 1rem;
-  line-height: 1.75rem;
-  color: var(--darkgray);
-}
-
-.home-intro__links {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
-}
-
-.home-intro__links a,
-.featured-writing__link,
 .writing-section__heading a {
   color: var(--darkgray);
   text-decoration: underline;
@@ -255,7 +216,6 @@ body[data-slug="index"] .writing-section {
 }
 
 .writing-section,
-.featured-writing,
 .newsletter-panel,
 .connections-panel,
 .toc,
@@ -264,8 +224,7 @@ body[data-slug="index"] .writing-section {
   padding-top: 1.1rem;
 }
 
-.writing-section__heading,
-.featured-writing__heading {
+.writing-section__heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -274,7 +233,6 @@ body[data-slug="index"] .writing-section {
 }
 
 .writing-section__list,
-.featured-writing__list,
 .site-footer__links {
   list-style: none;
   padding: 0;
@@ -291,8 +249,7 @@ body[data-slug="index"] .writing-section {
   padding-top: 0;
 }
 
-.writing-section__title,
-.featured-writing__title {
+.writing-section__title {
   display: inline-block;
   color: var(--dark);
   font-family: var(--headerFont);
@@ -324,25 +281,10 @@ body[data-slug="index"] .writing-section {
 }
 
 .writing-section__excerpt,
-.featured-writing__excerpt,
 .section__excerpt {
   margin: 0.5rem 0 0;
   color: var(--darkgray);
   line-height: 1.75rem;
-}
-
-.featured-writing__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-
-  @media all and (max-width: 800px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.featured-writing__item {
-  padding-bottom: 0.2rem;
 }
 
 .newsletter-panel {
@@ -402,20 +344,25 @@ body[data-slug="index"] .writing-section {
   padding: 0 1rem;
 }
 
-.page.layout-no-sidebars .center > article,
-.page.layout-no-sidebars .center > .popover-hint {
+.page[data-frame="full-width"] .center > article,
+.page[data-frame="full-width"] .center > .popover-hint {
   max-width: 100ch;
   margin: 0 auto;
 }
 
-.page.layout-no-sidebars .page-footer {
+.page[data-frame="full-width"] .page-footer {
   max-width: 100ch;
   margin-left: auto;
   margin-right: auto;
 }
 
-body[data-slug="index"] .page.layout-no-sidebars .center > article,
-body[data-slug="index"] .page.layout-no-sidebars .page-footer:empty {
+// The full-width frame separates the body and footer with a rule; this design doesn't.
+.page[data-frame="full-width"] .center > hr {
+  display: none;
+}
+
+body[data-slug="index"] .page[data-frame="full-width"] .center > article,
+body[data-slug="index"] .page[data-frame="full-width"] .page-footer:empty {
   display: none;
 }
 
@@ -485,7 +432,6 @@ a.internal:not(.tag-link) {
 
 article a,
 .writing-section a,
-.featured-writing a,
 .site-footer a,
 .site-header a {
   transition:
@@ -528,11 +474,11 @@ article img:not(.callout-icon):hover,
 }
 
 .section-ul {
-  margin-top: 1.5rem;
+  margin-top: 2em;
 }
 
 .section-li {
-  margin: 0;
+  margin: 0 0 1em;
   padding: 1rem 0;
   border-top: 1px solid var(--lightgray);
 }
@@ -544,19 +490,33 @@ article img:not(.callout-icon):hover,
 
 .section-li > .section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: fit-content(8em) 3fr 1fr;
   gap: 0.45rem;
+
+  > .desc > h2 {
+    margin: 0;
+  }
+
+  > .tags {
+    margin: 0;
+  }
+
+  @media all and (max-width: 800px) {
+    > .tags {
+      display: none;
+    }
+  }
 }
 
 .section-li .meta {
-  margin: 0;
+  margin: 0 1em 0 0;
   color: var(--darkgray);
   font-family: var(--headerFont);
   font-size: 0.84rem;
-  opacity: 1;
+  opacity: 0.6;
 }
 
-.section-li .desc > h3 > a {
+.section-li .desc > h2 > a {
   color: var(--dark);
   font-size: 1.1rem;
   font-family: var(--headerFont);
@@ -564,7 +524,7 @@ article img:not(.callout-icon):hover,
   line-height: 1.35;
 }
 
-.section-ul--posts .section-li .desc > h3 > a {
+.section-ul--posts .section-li .desc > h2 > a {
   font-size: 1.2rem;
 }
 
@@ -664,13 +624,13 @@ article img:not(.callout-icon) {
 }
 
 // Ideas page: clean up transclusion rendering
-body[data-slug="ideas"] blockquote.transclude {
+body[data-slug="ideas"] .transclude {
   border-left: none;
   padding-left: 0;
   margin-left: 0;
 }
 
-body[data-slug="ideas"] blockquote.transclude > h2 {
+body[data-slug="ideas"] .transclude h2 {
   display: none;
 }
 

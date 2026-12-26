@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Custom components, feeds and the header/footer are wired up in quartz.ts.
+configuration:
+  pageTitle: Richard Li
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: true
+  prefetch: viewport
+  analytics:
+    provider: plausible
+  locale: en-US
+  baseUrl: richardyli.com
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Manrope
+      body: Source Serif 4
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#fbfaf7"
+        lightgray: "#f4f1eb"
+        gray: "#a79b8f"
+        darkgray: "#6b645b"
+        dark: "#1f1d1a"
+        secondary: "#8a6a4a"
+        tertiary: "#b79574"
+        highlight: rgba(138, 106, 74, 0.08)
+        textHighlight: rgba(138, 106, 74, 0.16)
+      darkMode:
+        light: "#161412"
+        lightgray: "#211d1a"
+        gray: "#756b62"
+        darkgray: "#b8aea3"
+        dark: "#f4efe9"
+        secondary: "#c6a27e"
+        tertiary: "#dfc2a4"
+        highlight: rgba(198, 162, 126, 0.1)
+        textHighlight: rgba(198, 162, 126, 0.18)
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: false # site/feeds.tsx writes index.xml and updates.xml
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: modified
+      priority:
+        - frontmatter
+        - git
+        - filesystem
+    order: 10
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      enableInHtmlEmbed: false
+      strictLineBreaks: true # a single newline stays a space, as in Quartz 4
+    order: 40
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:
+        light: github-light
+        dark: github-dark
+      keepBackground: false
+    order: 60
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/latex"
+    enabled: true
+    options:
+      renderEngine: katex
+    order: 80
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+  - source: "@quartz-community/favicon"
+    enabled: true
+  - source: "@quartz-community/og-image"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/unlisted-pages"
+    enabled: true
+    order: 45
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+      condition: not-index
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    options:
+      showReadingTime: true
+      showComma: false
+    layout:
+      position: beforeBody
+      priority: 20
+      condition: not-index
+layout:
+  byPageType:
+    "404":
+      template: full-width
+      positions:
+        beforeBody: []
+    content:
+      template: full-width
+    folder:
+      template: full-width
+    tag:
+      template: full-width
