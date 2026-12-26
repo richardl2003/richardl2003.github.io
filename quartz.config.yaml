@@ -38,13 +38,22 @@ plugins:
       condition: not-index
   - source: "@quartz-community/note-properties"
     enabled: false
+  # Sidebar: one row with the title, search and dark mode. quartz.ts adds the writing list below.
+  - source: "@quartz-community/page-title"
+    layout:
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/search"
+    layout:
+      groupOptions:
+        grow: false
   - source: "@quartz-community/explorer"
-    options:
-      sort: # newest first
-        - folder
-        - by: date
-          direction: desc
-        - title
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: false
   - source: "@quartz-community/obsidian-flavored-markdown"
     options:
       strictLineBreaks: true # a single newline stays a space, as in Quartz 4
@@ -52,5 +61,6 @@ plugins:
     options:
       links:
         Discord Community: null # drop the default link
+        Ideas: /ideas
         GitHub: https://github.com/richardl2003
         LinkedIn: https://www.linkedin.com/in/richardli2003/
