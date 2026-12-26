@@ -4,7 +4,44 @@ extends: default
 configuration:
   pageTitle: Richard Li
   baseUrl: richardyli.com
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Manrope
+      body: Source Serif 4
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#fbfaf7"
+        lightgray: "#f4f1eb"
+        gray: "#a79b8f"
+        darkgray: "#6b645b"
+        dark: "#1f1d1a"
+        secondary: "#8a6a4a"
+        tertiary: "#b79574"
+        highlight: rgba(138, 106, 74, 0.08)
+        textHighlight: rgba(138, 106, 74, 0.16)
+      darkMode:
+        light: "#161412"
+        lightgray: "#211d1a"
+        gray: "#756b62"
+        darkgray: "#b8aea3"
+        dark: "#f4efe9"
+        secondary: "#c6a27e"
+        tertiary: "#dfc2a4"
+        highlight: rgba(198, 162, 126, 0.1)
+        textHighlight: rgba(198, 162, 126, 0.18)
 plugins:
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/explorer"
+    options:
+      sort: # newest first
+        - folder
+        - by: date
+          direction: desc
+        - title
   - source: "@quartz-community/obsidian-flavored-markdown"
     options:
       strictLineBreaks: true # a single newline stays a space, as in Quartz 4
