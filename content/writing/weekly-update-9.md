@@ -3,6 +3,8 @@ title: Coffee With My Younger Self
 date: 2026-03-22
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-9
 ---
 One thought experiment I've seen on TikTok recently is the idea of getting coffee with your younger self. These videos encouraged me to think about how a conversation with my 17 year old self would go like. 
 

@@ -3,6 +3,8 @@ title: Why
 date: 2026-03-16
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-8
 ---
 ## Default Perspective
 

@@ -3,6 +3,8 @@ title: Real Value
 tags:
   - evergreen
 date: 2026-02-14
+aliases:
+  - updates/weekly-update-4
 ---
 During his [[weekly-update-1#^c043d6|Re:Invent keynote]], Werner Vogels shared a principle that has stuck with me: *"The work is yours, not that of the tools."* At the time, it resonated as a statement about engineering ownership. But the more I sit with it, the more I think it applies to everything.
 

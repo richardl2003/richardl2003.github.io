@@ -3,6 +3,8 @@ title: BAU
 date: 2026-04-05
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-11
 ---
 BAU (Business as Usual) is a phrase my team uses for all the side work that still matters but is not the main quest: admin tasks, helping a user with an issue, responding to something unexpected, or any of the small things that pop up beside the core work we are trying to move forward. When thinking about a theme that would describe my last week, the phrase I'd answer with is:
 

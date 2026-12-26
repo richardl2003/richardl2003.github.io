@@ -3,6 +3,8 @@ title: Resilience
 date: 2026-05-18
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-15
 ---
 During the past week at work, [Dane Jensen](https://www.thirdfactor.com/team/dane-jensen/) gave a talk on *Resilience and Pressure*. I had briefly looked into his work beforehand, but I did not know exactly what to expect from the session. It ended up being one of the more insightful talks I have attended recently because it made resilience feel practical instead of abstract.
 

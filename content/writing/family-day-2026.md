@@ -4,6 +4,8 @@ tags:
 title: Family Day
 description: Reflections on family, gratitude, and communication through the lens of childhood sacrifices and adult perspective.
 date: 2026-02-16
+aliases:
+  - posts/family-day-2026
 ---
 
 Recently, I started to read [[Good Inside]] by Dr. Becky Kennedy. I found it a bit funny to start a book about parenting, as I'm a single new grad who is nowhere close to being in a position to raise children. But as Dr. Kennedy puts it early on, "this is a relationship book, and the ideas are universal." So before I started reading, I figured the core ideas would be applicable to me and this has allowed me to reflect on the relationship(s) that has shaped me the most: the one with my parents.

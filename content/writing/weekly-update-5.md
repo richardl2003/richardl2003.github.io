@@ -3,6 +3,8 @@ title: Roles & Responsibilities
 tags:
   - evergreen
 date: 2026-02-21
+aliases:
+  - updates/weekly-update-5
 ---
 > *"In any system, clearly defined roles and responsibilities are critical to ensuring things run smoothly. The opposite is true as well: systems break down when members are confused about their roles or when they start impinging on other people's functions."*
 

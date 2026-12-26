@@ -3,6 +3,8 @@ title: Moneyball
 date: 2026-04-19
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-13
 ---
 Since graduating last June, one question has kept returning to me: how do I build a long term career in an industry that keeps reinventing itself?
 

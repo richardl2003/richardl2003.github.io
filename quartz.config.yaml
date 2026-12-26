@@ -33,6 +33,9 @@ configuration:
         highlight: rgba(198, 162, 126, 0.1)
         textHighlight: rgba(198, 162, 126, 0.18)
 plugins:
+  - source: "@quartz-community/content-meta"
+    layout:
+      condition: not-index
   - source: "@quartz-community/note-properties"
     enabled: false
   - source: "@quartz-community/explorer"

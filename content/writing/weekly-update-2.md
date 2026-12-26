@@ -3,6 +3,8 @@ title: Reflect
 tags:
   - evergreen
 date: 2026-02-01
+aliases:
+  - updates/weekly-update-2
 ---
 This week I found myself reflecting on how I consume content.
 

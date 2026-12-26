@@ -3,6 +3,8 @@ title: Timeless Advice
 date: 2026-02-28
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-6
 ---
 A close friend and I last week debated how the world will look like post US-led dominance. This has many ramifications as this US-led world order has shaped the world that we currently live in through being the reserve currency, developing great technology, and power. The conversation did naturally shift from macroeconomic trends to: does traditional advice still apply? 
 

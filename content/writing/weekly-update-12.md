@@ -3,6 +3,8 @@ title: Closing Chapters
 date: 2026-04-12
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-12
 ---
 
 A question I get asked is how I am enjoying full time graduated life. I always find that a bit difficult to answer, because I do not think I have fully processed what being out of school actually means yet. A lot of my friends are graduating this year, and some even next year, so even after starting full time work, I have still had reasons to go back. I have been out of school for a year now, but it still feels like I have one foot in and one foot out. More than anything, I think I have been struggling to feel closure.

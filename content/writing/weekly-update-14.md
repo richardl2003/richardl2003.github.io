@@ -4,6 +4,8 @@ date: 2026-05-10
 tags:
   - evergreen
   - travel
+aliases:
+  - updates/weekly-update-14
 ---
 
 As some of y'all may know, I've been away for the past 2 weeks as I've been travelling in Japan with 4 other close friends. Overall, it was a great experience as Japan has been one of the places I've always wanted to visit (and still want to go back to!) because there's just so much to do in one country.

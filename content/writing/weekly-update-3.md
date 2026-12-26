@@ -3,6 +3,8 @@ title: How I View Fulfillment
 tags:
   - evergreen
 date: 2026-02-07
+aliases:
+  - updates/weekly-update-3
 ---
 A [[year-in-review-2025#^505cff|pattern]] I've noticed among new grads whether in tech, investment banking, and consulting is the need to join a role planning for the exit. This has sat with me for some time, not because changing jobs is wrong, but because I think we often default to naive reasons in the process.
 

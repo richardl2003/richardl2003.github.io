@@ -3,6 +3,8 @@ title: Light vs Heavy
 date: 2026-03-07
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-7
 ---
 In casual settings I often dread answering this question: 
 

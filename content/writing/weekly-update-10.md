@@ -3,6 +3,8 @@ title: For All Mankind
 date: 2026-03-29
 tags:
   - evergreen
+aliases:
+  - updates/weekly-update-10
 ---
 Since Apple TV+ released in 2019, I've been a day 1 subscriber and have enjoyed shows like `Ted Lasso`, `Severance`, `Pluribus`, and `The Morning Show`. But the one show I almost never hear people around me talk about is *For All Mankind*.
 

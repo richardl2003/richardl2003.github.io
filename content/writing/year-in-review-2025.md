@@ -4,6 +4,8 @@ description: Looking back on a year of transition, work, health, and learning af
 tags:
   - reflection
 date: 2026-01-25
+aliases:
+  - posts/year-in-review-2025
 ---
 
 2025 was a year of **transition** for me: out of university, starting work, and into a more intentional way of living. Although we’re already a month into January, I wanted to start this blog by reflecting on the past year and the shifts that shaped it.
