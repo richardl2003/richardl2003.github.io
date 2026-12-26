@@ -33,6 +33,10 @@ configuration:
         highlight: rgba(198, 162, 126, 0.1)
         textHighlight: rgba(198, 162, 126, 0.18)
 plugins:
+  # The home page has no title or date: the sidebar already shows the site name.
+  - source: "@quartz-community/article-title"
+    layout:
+      condition: not-index
   - source: "@quartz-community/content-meta"
     layout:
       condition: not-index
