@@ -40,18 +40,68 @@ plugins:
   - source: "@quartz-community/content-meta"
     layout:
       condition: not-index
+  # A thread per post, in this repo's GitHub Discussions. `comments: false` in a post turns it off.
+  - source: "@quartz-community/comments"
+    enabled: true
+    options:
+      provider: giscus
+      options:
+        repo: richardl2003/richardl2003.github.io
+        repoId: R_kgDORAmw5A
+        category: Announcements # only the owner and giscus can start threads; anyone can reply
+        categoryId: DIC_kwDORAmw5M4DOc5S
+        mapping: pathname
+        lightTheme: site-light # quartz/static/giscus/
+        darkTheme: site-dark
+    layout:
+      position: afterBody
+      condition: is-post # registered in quartz.ts
+  - source: "@quartz-community/folder-page"
+    options:
+      showFolderCount: false
   - source: "@quartz-community/note-properties"
     enabled: false
-  # Sidebar: one row with the title, search and dark mode. quartz.ts adds the writing list below.
-  - source: "@quartz-community/page-title"
-    layout:
-      group: toolbar
-      groupOptions:
-        grow: true
+  # Top bar (the "reading" frame): title and nav at the start, search and dark mode at the end.
   - source: "@quartz-community/search"
     layout:
+      position: right
       groupOptions:
         grow: false
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: right
+  # Single column: the table of contents sits collapsed above the post.
+  - source: "@quartz-community/table-of-contents"
+    options:
+      collapseByDefault: true
+    layout:
+      position: beforeBody
+      condition: not-index
+  # Home page only: the whole site, without tags (nearly every post is #evergreen).
+  - source: "@quartz-community/graph"
+    options:
+      localGraph:
+        depth: -1
+        showTags: false
+        focusOnHover: true
+        repelForce: 2
+        linkDistance: 45
+        fontSize: 0.75
+        opacityScale: 4 # titles always visible, not only on hover
+        zoom: true # also lets you drag the canvas; components/GraphHint.tsx keeps page scrolling
+      globalGraph:
+        showTags: false
+        repelForce: 3
+        linkDistance: 90
+        fontSize: 0.9
+        opacityScale: 4
+    layout:
+      position: afterBody
+      condition: is-index
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
   - source: "@quartz-community/explorer"
     enabled: false
   - source: "@quartz-community/reader-mode"
@@ -68,3 +118,13 @@ plugins:
         Ideas: /ideas
         GitHub: https://github.com/richardl2003
         LinkedIn: https://www.linkedin.com/in/richardli2003/
+layout:
+  byPageType:
+    content:
+      template: reading
+    folder:
+      template: reading
+    tag:
+      template: reading
+    bases:
+      template: reading

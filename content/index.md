@@ -5,10 +5,18 @@ aliases:
   - about
 ---
 
-I'm a software engineer working on ML platform infrastructure at [RBC Borealis](https://rbcborealis.com/), where I build cloud tooling on AWS and Azure.
+I'm Richard. I live in Toronto, and I build AI tools at [RBC Borealis](https://rbcborealis.com/).
 
-I graduated from McMaster University in 2025 with a degree in Software Engineering. I enjoy cooking, coffee, sports, tech, conversations, and reading.
+The question I keep coming back to is a small one: how do I enjoy the regular, ordinary days?
 
-I live in Toronto, Ontario.
+These days, a lot of that comes from triathlon. I'm a big enthusiast and still very much a work in progress, especially in the water. I love waking up with energy, getting a swim, ride, or run in, and carrying that into work and time with the people around me.
 
-I also write [[writing/index|weekly reflections and essays]].
+Every so often I write reflections, to notice my lived experience and not take it for granted.
+
+**If you're staying a while:**
+
+- [[weekly-update-12|The last board game night, and other quiet endings]]
+- [[family-day-2026|What a $500 hockey stick taught me about my parents]]
+- [[weekly-update-9|Coffee with my 17-year-old self]]
+
+\- Richard
