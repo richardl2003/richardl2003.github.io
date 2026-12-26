@@ -8,7 +8,7 @@ aliases:
 ---
 > *"In any system, clearly defined roles and responsibilities are critical to ensuring things run smoothly. The opposite is true as well: systems break down when members are confused about their roles or when they start impinging on other people's functions."*
 
-This quote from [[Good Inside]] has been on my mind all week. I first mentioned the book in my [[family-day-2026|Family Day]] post, where I reflected on my relationship with my parents. But this particular idea extends far beyond family dynamics. It applies to sports teams, businesses, and really any system where people need to work together toward a common goal.
+This quote from Good Inside has been on my mind all week. I first mentioned the book in my [[family-day-2026|Family Day]] post, where I reflected on my relationship with my parents. But this particular idea extends far beyond family dynamics. It applies to sports teams, businesses, and really any system where people need to work together toward a common goal.
 
 What struck me is how simple the concept sounds and yet how often we get it wrong. Companies fail, sports teams lose, couples breakup/divorce. At the core of being a human, the root of all problems is due to how we interact with each other.
 
@@ -32,7 +32,7 @@ My hope is that this move helps define incentives, create clear mandates for emp
 
 ## It's a Relationship Problem
 
-Bringing it full circle to the [[Good Inside]] quote I opened with: this isn't just about corporate restructuring or hockey teams. It's about relationships. Every interaction we have: parent/child, coworkers, friends, all benefit from clarity about roles. When you know what's expected of you and what you can expect from others, trust follows naturally. When those boundaries are blurred, frustration and conflict tend to fill the gap.
+Bringing it full circle to the Good Inside quote I opened with: this isn't just about corporate restructuring or hockey teams. It's about relationships. Every interaction we have: parent/child, coworkers, friends, all benefit from clarity about roles. When you know what's expected of you and what you can expect from others, trust follows naturally. When those boundaries are blurred, frustration and conflict tend to fill the gap.
 
 In my [[family-day-2026#^0781e0|Family Day]] post, I wrote about Dr. Kennedy's concept of ***Two Things Can Be True***. Understanding roles doesn't mean your restricting someone else, it means making room for each person's contribution. A 4th line player isn't less valuable than a 1st line player. A new AI group doesn't diminish the work happening in existing teams. A parent setting boundaries isn't being controlling. Systems work best when everyone understands their role and trusts others to fulfill theirs.
 ## Interesting Ideas

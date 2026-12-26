@@ -8,7 +8,7 @@ aliases:
   - posts/family-day-2026
 ---
 
-Recently, I started to read [[Good Inside]] by Dr. Becky Kennedy. I found it a bit funny to start a book about parenting, as I'm a single new grad who is nowhere close to being in a position to raise children. But as Dr. Kennedy puts it early on, "this is a relationship book, and the ideas are universal." So before I started reading, I figured the core ideas would be applicable to me and this has allowed me to reflect on the relationship(s) that has shaped me the most: the one with my parents.
+Recently, I started to read Good Inside by Dr. Becky Kennedy. I found it a bit funny to start a book about parenting, as I'm a single new grad who is nowhere close to being in a position to raise children. But as Dr. Kennedy puts it early on, "this is a relationship book, and the ideas are universal." So before I started reading, I figured the core ideas would be applicable to me and this has allowed me to reflect on the relationship(s) that has shaped me the most: the one with my parents.
 
 # Gratitude
 
@@ -46,7 +46,7 @@ I have many disagreements with my parents. We argue all the time about health, p
 
 This reminds me of something Po-Shen Loh said in a talk I referenced in my weekly update on [[weekly-update-3#^12450b|fulfillment]]: there are ~8 billion people on Earth, and no two lives are the same. We've all seen and experienced different things, which means we should all have our own unique ideas and philosophies. He argued that in a world where AI and the internet make it so easy to deceive people, the ability to think for ourselves is what protects us. There should be ~8 billion unique perspectives.
 
-Going back to my relationship with my parents (and also others), I've been trying to internalize this idea. Dr. Kennedy encourages us to think: _"What is my most generous interpretation of what just happened?"_ Because deep down, my everyone is [[Good Inside]]. They aren't trying to frustrate me -- they're coming from their own experience, their own context. Conflicting ideas can exist at the same time, and recognizing that doesn't mean giving up your own perspective. It means making room for theirs. Two things can be true.
+Going back to my relationship with my parents (and also others), I've been trying to internalize this idea. Dr. Kennedy encourages us to think: _"What is my most generous interpretation of what just happened?"_ Because deep down, my everyone is Good Inside. They aren't trying to frustrate me -- they're coming from their own experience, their own context. Conflicting ideas can exist at the same time, and recognizing that doesn't mean giving up your own perspective. It means making room for theirs. Two things can be true.
 
 I'm guilty of lashing out during disagreements more times than I'd like to admit. But this connects back to something I wrote about in my [[year-in-review-2025#^39c4ba|year in review]]: _Be Curious, Not Judgemental_. Having two ears and one mouth means actively listening and trying to understand where someone is coming from before reacting.
 

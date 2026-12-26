@@ -46,7 +46,7 @@ I'm currently working on bringing up desire whenever I want to buy something new
 
 ^e74e80
 
-One statement within the book [[The Happiness Project]] by Gretchen Rubin which I just started recently stood out to me:
+One statement within the book The Happiness Project by Gretchen Rubin which I just started recently stood out to me:
 
 >*“What you do every day matters more than what you do once in a while.”*
 
@@ -65,4 +65,4 @@ There are so many timeless lessons but these are the 4 that stick out to me in m
 
 ## Interesting Ideas
 - [Stripe's 2025 Annual Letter](https://stripe.com/en-ca/annual-updates/2025): I'm personally excited (and nervous) to see how the world of agentic commerce will unfold. Stripe defining these levels is a cool thing to read and internalize. Also, the inclusion of Joel Mokyr's work (I need to read!) about how technological advancements require alignment from *non-market aggregators* brings up an important point behind integration of new technologies. We need to balance the regulatory side with the advancements to make it a success (e.g. drug discovery). 
-- [Dan Wang on China's Breakneck Economic Growth | Odd Lots](https://www.youtube.com/watch?v=VaNy4J4cju8): I read Dan's book [[Breakneck]] earlier this year and enjoyed the nuance of comparing the US and China by how they are run: lawyers vs engineers. He has a very balanced/nuanced view that critiques both sides. Always love hearing and reading his perspectives!
+- [Dan Wang on China's Breakneck Economic Growth | Odd Lots](https://www.youtube.com/watch?v=VaNy4J4cju8): I read Dan's book Breakneck earlier this year and enjoyed the nuance of comparing the US and China by how they are run: lawyers vs engineers. He has a very balanced/nuanced view that critiques both sides. Always love hearing and reading his perspectives!

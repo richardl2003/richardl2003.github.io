@@ -16,7 +16,7 @@ This year, I'm trying to flip the script: **more reflection before more consumpt
 
 Through these weekly updates, I'm hoping to let reflection guide what I seek out next, rather than defaulting to what my feeds serve me. Spending more time writing and thinking helps me slow down, internalize ideas, and begin forming mental models instead of accumulating disconnected insights.
 
-This connects to an idea from [[Poor Charlie's Almanack]], where Charlie Munger talks about _worldly wisdom_:
+This connects to an idea from Poor Charlie's Almanack, where Charlie Munger talks about _worldly wisdom_:
 
 > *"What is elementary, worldly wisdom? Well, the first rule is that you can't really know anything if you remember isolated facts and try and bang 'em back. If the facts don't hang together on a latticework of theory, you don't have them in a usable form."*
 
