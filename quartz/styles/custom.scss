@@ -1,47 +1,191 @@
 @use "./variables.scss" as *;
 
-// Sidebar header: search as a plain icon, lined up with the dark mode toggle
-.sidebar.left {
-  .search {
-    min-width: 0;
-    max-width: none;
-  }
+// "reading" frame: a top bar over one column (components/frames/ReadingFrame.tsx)
+.page[data-frame="reading"] > #quartz-body {
+  display: block;
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 
-  .search-button {
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: none;
-    background: none;
-
-    > p {
-      display: none;
-    }
-
-    svg {
-      width: 16px;
-      min-width: 16px;
-      margin: 0;
-    }
-  }
-
-  .darkmode {
+  .topbar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.75rem 0;
 
-    svg {
-      position: static;
+    .page-title {
+      margin: 0;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      margin-left: auto;
+
+      a {
+        font-family: var(--headerFont);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--darkgray);
+
+        &:hover,
+        &[aria-current] {
+          color: var(--dark);
+        }
+
+        &[aria-current] {
+          text-decoration: underline;
+          text-decoration-color: var(--secondary);
+          text-decoration-thickness: 2px;
+          text-underline-offset: 6px;
+        }
+      }
+    }
+
+    .search {
+      min-width: 0;
+      max-width: none;
+    }
+
+    // Search as a plain icon, lined up with the dark mode toggle
+    .search-button {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: none;
+
+      > p {
+        display: none;
+      }
+
+      svg {
+        width: 16px;
+        min-width: 16px;
+        margin: 0;
+      }
+    }
+
+    .darkmode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+
+      svg {
+        position: static;
+      }
+    }
+
+    @media all and ($mobile) {
+      gap: 1rem;
+      padding: 1.25rem 0;
+
+      nav {
+        gap: 1rem;
+      }
     }
   }
 
-  @media all and ($mobile) {
-    > .flex-component {
-      width: 100%;
+  .page-header {
+    margin: 2.5rem 0 0;
+
+    @media all and ($mobile) {
+      margin-top: 1rem;
     }
   }
+
+  .article-title {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin-top: 0;
+  }
+
+  .center > article {
+    font-size: 1.125rem;
+
+    p,
+    li {
+      line-height: 1.75;
+    }
+  }
+
+  .page-footer {
+    margin-top: 3rem;
+  }
+}
+
+// Post lists (recent writing, /writing, tag pages): one full-width row per post, title at the
+// start and date at the end
+.page[data-frame="reading"] {
+  .recent-ul,
+  .section-ul {
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .recent-li,
+  .section-li {
+    margin: 0;
+    border-bottom: 1px solid var(--lightgray);
+
+    > .section {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+    }
+
+    .desc > :is(h2, h3) {
+      margin: 0;
+      font-size: 1.12rem;
+
+      > a {
+        padding: 0;
+        background: none;
+      }
+    }
+
+    .meta {
+      order: 1; // /writing has the date first in its markup
+      flex-shrink: 0;
+      margin: 0;
+      font-size: 1rem;
+      color: var(--gray);
+      opacity: 1;
+    }
+
+    .tags {
+      display: none;
+    }
+  }
+}
+
+.page[data-frame="reading"] .page-footer > .graph {
+  margin-top: 3rem;
+
+  > .graph-outer {
+    height: 26rem;
+    margin-top: 1rem;
+  }
+}
+
+.graph-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--darkgray);
+  opacity: 0.8;
+}
+
+// The graph's lines, in --lightgray by default, barely show on this background
+.graph-view.color-line {
+  color: color-mix(in srgb, var(--gray) 45%, var(--light));
 }
 
 // "See N more" under the recent writing list

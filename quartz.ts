@@ -1,8 +1,18 @@
 import { RecentNotes } from "@quartz-community/recent-notes/components"
-import DesktopOnly from "./quartz/components/DesktopOnly"
-import MobileOnly from "./quartz/components/MobileOnly"
+import CommentsThemeSync from "./quartz/components/CommentsThemeSync"
+import ConditionalRender from "./quartz/components/ConditionalRender"
+import GraphHint from "./quartz/components/GraphHint"
+import { ReadingFrame } from "./quartz/components/frames/ReadingFrame"
+import { frameRegistry } from "./quartz/components/frames/registry"
 import { QuartzComponent } from "./quartz/components/types"
+import { registerCondition } from "./quartz/plugins/loader/conditions"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+
+// Before the config loads, so `template: reading` in quartz.config.yaml resolves.
+frameRegistry.register(ReadingFrame.name, ReadingFrame, "quartz.ts")
+
+const isPost = (slug?: string) => !!slug?.startsWith("writing/") && slug !== "writing/index"
+registerCondition("is-post", ({ fileData }) => isPost(fileData.slug))
 
 const config = await loadQuartzConfig()
 export default config
@@ -13,13 +23,23 @@ const recentWriting = RecentNotes({
   limit: 5,
   showTags: false,
   linkToMore: "writing/",
-  filter: (f) => !!f.slug?.startsWith("writing/") && f.slug !== "writing/index",
+  filter: (f) => isPost(f.slug),
 }) as QuartzComponent
 
 const base = await loadQuartzLayout()
 export const layout = await loadQuartzLayout({
   defaults: {
-    left: [...(base.defaults.left ?? []), DesktopOnly(recentWriting)],
-    afterBody: [...(base.defaults.afterBody ?? []), MobileOnly(recentWriting)],
+    afterBody: [
+      ConditionalRender({
+        component: recentWriting,
+        condition: ({ fileData }) => fileData.slug === "index",
+      }),
+      ...(base.defaults.afterBody ?? []),
+      CommentsThemeSync(),
+      ConditionalRender({
+        component: GraphHint(),
+        condition: ({ fileData }) => fileData.slug === "index",
+      }),
+    ],
   },
 })
