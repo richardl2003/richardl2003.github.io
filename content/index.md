@@ -17,6 +17,6 @@ Every so often I write reflections, to notice my lived experience and not take i
 
 - [[year-in-review-2026|2026 Year-In-Review]]
 - [[year-in-review-2025|2025 Year-In-Review]]
-- [[family-day-2026|What a $500 hockey stick taught me about my parents]]
+- [[family-day-2026|Family Day]]
 
 \- Richard
