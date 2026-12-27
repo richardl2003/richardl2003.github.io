@@ -14,7 +14,7 @@ I was not at all prepared to swim 750m for this race. But if I'd waited until I 
 
 Looking back, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable.
 
-To look back on the rest of the year, I want to go through the main buckets of my life: social, physical, mental, and AI (since this is becoming a big part of our lives). The idea of these specific buckets comes from Sahil Bloom's book *The 5 Types of Wealth* (time, social, physical, mental, and financial) which I do think is solid "scorecard" to organize our daily lives into, which is what I'll be reflecting upon.
+To look back on the rest of the year, I want to go through three of the main buckets of my life: social, physical, and mental. They come from Sahil Bloom's book *The 5 Types of Wealth* (time, social, physical, mental, and financial), which I think is a solid "scorecard" for organizing our daily lives. I'm leaving out time because I think it takes care of itself if I'm spending it well on the other three. Financial is boring on purpose: grow my income, keep an emergency fund, max out my tax-advantaged accounts, and keep buying diversified ETFs.
 # Social
 
 > *"The single best predictor of physical health at age 80 is how satisfied you are in your close relationships at age 50."* - Dr. Robert Waldinger
