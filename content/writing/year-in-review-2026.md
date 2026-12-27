@@ -14,7 +14,7 @@ I was not at all prepared to swim 750m for this race. But if I'd waited until I 
 
 Looking back, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable.
 
-To look back on the rest of the year, I want to go through the main buckets of my life: social, physical, mental, and AI (since this is becoming a big part of our lives). The idea of buckets comes from Sahil Bloom's book *The 5 Types of Wealth*.
+To look back on the rest of the year, I want to go through the main buckets of my life: social, physical, mental, and AI (since this is becoming a big part of our lives). The idea of these specific buckets comes from Sahil Bloom's book *The 5 Types of Wealth* (time, social, physical, mental, and financial) which I do think is solid "scorecard" to organize our daily lives into, which is what I'll be reflecting upon.
 # Social
 
 > *"The single best predictor of physical health at age 80 is how satisfied you are in your close relationships at age 50."* - Dr. Robert Waldinger
@@ -72,29 +72,6 @@ For me, the right thing looks a lot like what Werner Vogels calls the [renaissan
 **Adventure Is Found Anywhere**: Adventure involves trying something new and having uncertainty about that outcome. For me this past year, I enjoyed doing things in my backyard whether it be a new cycling route, riding line 5 for fun, or signing up for a cooking class. Adventure can mean something different to us all and it's up to us to define those boundaries ourselves.
 
 **The Grass Is Greener Where We Water It**: After we graduate, there's no playbook on how we should live our lives, so it's easy to look at what everyone else is doing and wonder if I'm behind. But the things that compound are the ones we give our attention to. I'd rather water what I already have: my relationships, my health, and my craft. I'm still figuring it out as I go. But most of life is going to be regular days, so I'd rather get good at enjoying those.
-# AI
-
-Here's how I'm thinking about AI in both my personal and work lives.
-## Personal
-
-Most of my day to day life involves some sort of friction that I don't want to offload, and this is by design:
-
-- I enjoy watching my own shows and videos
-- I enjoy reading without needing a summary
-- I enjoy keeping track of my weekly todos in my own head
-- I enjoy grocery shopping and cooking my own meals
-- I enjoy being purposeful over my calendar
-
-There are still conveniences that make my life easier. I use Obsidian to organize my information and todos (maybe a future blog post on my setup, but tldr it's very inspired by [this post](https://stephango.com/vault)). AI is great for learning new concepts, research, and sometimes for shopping. Even then, I much prefer getting into a niche by immersing myself in that side of YouTube. This year's rabbit hole was cycling YouTube, and no summary would have been as fun.
-
-Overall, there just isn't a whole lot I'd want to automate away in my personal life.
-## Work
-
-Work is a different story. My job involves generating a lot of code, so naturally I want to find ways to become more efficient. I've recognized within myself that I default to being a consumer and not a doer. I would constantly feel overwhelmed by how there is a new frontier model, and new ways of working seemingly every week. I avoided scrolling on Twitter/LinkedIn as staying up to date was feeling like a full time job after working my own job. Recently, this has started to shift as I've shifted to being a doer. I prefer to start simple, and only learn something new once my current setup stops working for me. At work, I have been lucky to have the room to play and explore.
-
-**Finding the right tool**: This year I went from asking AI for information to it actually doing whole tasks for me. While I'm not as "AI-pilled" as many in the industry are, I do want to be more hands off with my technical work while I focus more on understanding, verifying, and designing the higher level system. There are a lot of different workflows, methodologies, and tools I've played with (Claude Code, Pi, Antigravity) throughout the year.
-
-**Making my laptop my own**: I've also been changing how I work day to day, with more keyboard shortcuts, simpler tools, and better organized files so that both the AI and I can find things. It's very much a work in progress, but the fun part is that I can describe the setup I want and AI will help me build it. It really is magical to see things just work on demand.
 # Favourites
 
 I consumed a lot of interesting ideas this year, so here are my favourites:
