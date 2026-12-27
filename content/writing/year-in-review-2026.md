@@ -12,9 +12,9 @@ So picture this: I'm a bit past 300m into a 750m swim, holding onto a canoe, and
 
 I was not at all prepared to swim 750m for this race. But if I'd waited until I felt ready, I'm not sure I ever would've signed up. And now I actually know what I need to work on so I can maintain proper stroke technique without needing to take a break or doggy paddle.
 
-Looking back, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable.
+In hindsight, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable.
 
-To look back on the rest of the year, I want to go through three of the main buckets of my life: social, physical, and mental. They come from Sahil Bloom's book *The 5 Types of Wealth* (time, social, physical, mental, and financial), which I think is a solid "scorecard" for organizing our daily lives. I'm leaving out time because I think it takes care of itself if I'm spending it well on the other three. Financial is boring on purpose: grow my income, keep an emergency fund, max out my tax-advantaged accounts, and keep buying diversified ETFs.
+For this reflection, I want to go through three of the main buckets of my life: social, physical, and mental. They come from Sahil Bloom's book *The 5 Types of Wealth* (time, social, physical, mental, and financial), which I think is a solid "scorecard" for organizing our daily lives. I'm leaving out time because I think it takes care of itself if I'm spending it well on the other three. Financial is boring on purpose: grow my income, keep an emergency fund, max out my tax-advantaged accounts, and keep buying diversified ETFs.
 # Social
 
 > *"The single best predictor of physical health at age 80 is how satisfied you are in your close relationships at age 50."* - Dr. Robert Waldinger
@@ -54,7 +54,7 @@ The biggest benefit has actually been outside of training. I have more mental cl
 
 **Back to the Swim**: Next year I'm doing my first IRONMAN 70.3, and the swim is 1.9km. Showing up was enough to get me through 750m, but it's not going to get me through that. So this time I am definitely putting more time in the pool before this race. 
 
-Signing up has pushed me to see myself as a triathlete, and that's been the best way to change my habits. It's also a good reminder as it is something where the time I put in is so clearly reflects what I'm capable of. The race is one day, but most of it is just the regular days in between, and I've really been enjoying those.
+Signing up has pushed me to see myself as a triathlete, and that's been the best way to change my habits. It's also a good reminder as it is something where the time I put in clearly reflects what I'm capable of. The race is one day, but most of it is just the regular days in between, and I've really been enjoying those.
 # Mental
 
 There are two questions that I feel like every self help framework comes back to:
