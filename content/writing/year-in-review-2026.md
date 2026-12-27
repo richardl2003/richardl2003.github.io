@@ -6,22 +6,22 @@ tags:
 date: 2026-12-25
 draft: false
 ---
-As some of you may know, I did my first sprint triathlon this year! I've been thinking about the swim a lot since then, because where I started as a swimmer, where I am now, and where I want to get to kinda sums up my whole year.
+In [[year-in-review-2025|last year's review]], I wrote that I was looking forward to completing my first sprint triathlon. Well, I did it! I've been thinking about the swim a lot since then, because where I started as a swimmer, where I am now, and where I want to get to kinda sums up my whole year.
 
-So picture this: I'm a bit past 300m into a 750m swim, holding onto a canoe, and thinking about quitting. The water was super cold and it was getting choppier. I'd been doing breaststroke the whole way, but I lost my flow and I got a few big gulps of Lake Ontario water. To be fair, I kinda did this to myself. I'd swam a total of 3 times before race day, only in a pool, and I'd be gassed after one length of freestyle.
+So picture this: I'm a bit past 300m into a 750m swim, holding onto a canoe, and thinking about quitting. The water was super cold and it was getting choppier. I'd been doing breaststroke the whole way, but I lost my flow and I drank a few big gulps of Lake Ontario water. To be fair, I kinda did this to myself. I'd swam a total of 3 times before race day, only in a pool, and I'd be gassed after one length of freestyle.
 
-But I'd already come this far, so I wasn't going to quit now. I let go of the canoe and doggy paddled the rest of the way, head above water, legs sinking, with a few more canoe breaks in between. It was slow and not elegant at all, but I finished it!
+I was not at all prepared to swim 750m for this race. But if I'd waited until I felt ready, I'm not sure I ever would've signed up. And now I actually know what I need to work on so I can maintain proper stroke technique without needing to take a break or doggy paddle.
 
-I was not at all prepared to swim 750m for this race. But if I'd waited until I felt ready, I'm not sure I ever would've signed up. And now I actually know what I need to work on.
+Looking back, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable.
 
-Looking back, a lot of my 2026 went like this. I'd try something before I felt ready, be pretty lost at first, slowly pick up the lingo, and figure things out as I got more comfortable. That was true for triathlon, but also for going to a cooking class alone, being more intentional with my friendships, and trying to keep up with all the AI changes at work.
+To look back on the rest of the year, I want to go through the main buckets of my life: social, physical, mental, and AI (since this is becoming a big part of our lives). The idea of buckets comes from Sahil Bloom's book *The 5 Types of Wealth*.
 # Social
 
 > *"The single best predictor of physical health at age 80 is how satisfied you are in your close relationships at age 50."* - Dr. Robert Waldinger
 
-**Close Ties**: This past year, one of my favourite weekends was doing the Toronto Triathlon with 10 of my close friends. We also had a lot of our own friends and family come out to cheer us along the way. It was such a treat to have different groups (i.e. university + hometown friends) come and spend time together in celebration. We all were attempting something hard, and it really did provide fuel for me to do my best and complete the race.
+**Close Ties**: Piggybacking from the opening, the triathlon weekend was one of my favourites mainly because I got to do it with 10 of my closest friends. We also had a lot of our own friends and family come out to cheer us along the way. It was such a treat to have different groups (i.e. university + hometown friends) come and spend time together. We all were attempting something hard, and it really did provide fuel for me to do my best and complete the race.
 
-In April, I wrote about [[weekly-update-12|closing chapters]] and how much I missed the effortlessness of university. Back then, seeing friends took no planning because we were all in the same place. Now it only happens if someone makes it happen, and I want to be that someone more often. What has helped the most is recurring events. Whether it's going out to drinks, biweekly lunches, secret santa, or planning out birthday gifts these events collectively provide an opportunity to spend quality time and have conversations with the people I care most about.
+In April, I wrote about [[weekly-update-12|closing chapters]] and how much I missed the effortlessness of university. Back then, seeing friends took no planning because we were all in the same place. Now it only happens if someone makes it happen, and I want to be that someone more often. I'm super grateful to have friends who are proactive to bring us together! What has helped the most is recurring events. Whether it's going out to drinks, biweekly lunches, secret santa, or planning out birthday gifts these events collectively provide an opportunity to spend quality time and have conversations with the people I care most about.
 
 Where I still fall short is proposing things and reaching out first. I wrote in [[weekly-update-7|Light vs Heavy]] that it can feel easier to text someone I barely know than to message a close friend about something small. That still feels true today. The people closest to me are the easiest to take for granted, precisely because I assume they'll always be there.
 
@@ -52,9 +52,9 @@ I'm still a work in progress and definitely not an expert. But the more I watche
 
 The biggest benefit has actually been outside of training. I have more mental clarity throughout the day, which makes me more engaged at work and changes how I show up for the people around me.
 
-**Back to the Swim**: Next year I'm doing my first IRONMAN 70.3, and the swim is 1.9km. Showing up was enough to get me through 750m, but it's not going to get me through that. So this time I want to put in the work before I get to the water, starting with swimming lessons since it's more of a technique based discipline.
+**Back to the Swim**: Next year I'm doing my first IRONMAN 70.3, and the swim is 1.9km. Showing up was enough to get me through 750m, but it's not going to get me through that. So this time I am definitely putting more time in the pool before this race. 
 
-Signing up has pushed me to see myself as a triathlete, and that's been the best way to change my habits. It's also rare to have something where the time I put in is so clearly reflected in what I'm capable of. The race is one day, but most of it is just the regular days in between, and I've really been enjoying those.
+Signing up has pushed me to see myself as a triathlete, and that's been the best way to change my habits. It's also a good reminder as it is something where the time I put in is so clearly reflects what I'm capable of. The race is one day, but most of it is just the regular days in between, and I've really been enjoying those.
 # Mental
 
 There are two questions that I feel like every self help framework comes back to:
@@ -67,7 +67,7 @@ Humans have spent our entire existence trying to answer these (e.g. religion, ph
 
 > *"If you're bored with your life, it's not because you're doing the same thing every day, it's because you're doing the wrong thing every day."* - Matt D'Avella
 
-For me, the right thing looks a lot like what Werner Vogels calls the [renaissance developer](https://builder.aws.com/content/36PrCPEn56UGlBrGdcbbeIvlT51/5-qualities-to-become-the-renaissance-developer-in-the-ai-era-aws-reinvent-cto-keynote-summary): staying curious, thinking in systems, communicating well, owning your work, and being a polymath. While there is a bit of AWS propaganda in that talk (cough cough AWS Kiro haha), I don't think these will change no matter how advanced technology gets because these are the areas in which I control how I approach them. 
+For me, the right thing looks a lot like what Werner Vogels calls the [renaissance developer](https://builder.aws.com/content/36PrCPEn56UGlBrGdcbbeIvlT51/5-qualities-to-become-the-renaissance-developer-in-the-ai-era-aws-reinvent-cto-keynote-summary): staying curious, thinking in systems, communicating well, owning your work, and being a polymath. While there is a bit of AWS propaganda in that talk (AWS Kiro haha), I don't think these will change no matter how advanced technology gets because these are the areas in which I control how I approach them. 
 
 **Adventure Is Found Anywhere**: Adventure involves trying something new and having uncertainty about that outcome. For me this past year, I enjoyed doing things in my backyard whether it be a new cycling route, riding line 5 for fun, or signing up for a cooking class. Adventure can mean something different to us all and it's up to us to define those boundaries ourselves.
 
@@ -90,19 +90,17 @@ There are still conveniences that make my life easier. I use Obsidian to organiz
 Overall, there just isn't a whole lot I'd want to automate away in my personal life.
 ## Work
 
-Work is a different story. My job involves generating a lot of code, so naturally I want to find ways to become more efficient. I've recognized within myself that I default to being a consumer and not a doer. I would constantly feel overwhelmed by how there is a new frontier model, and new ways of working seemingly every week. I avoided scrolling on Twitter/LinkedIn as staying up to date was feeling like a full time job after working my own job. Recently, this has started to shift as I've shifted to being a doer. I prefer a bottom-up approach to trying things, and only learning new things once I've identified the current setup no longer suits my needs. At work, I have been lucky to have the room to play and explore.
+Work is a different story. My job involves generating a lot of code, so naturally I want to find ways to become more efficient. I've recognized within myself that I default to being a consumer and not a doer. I would constantly feel overwhelmed by how there is a new frontier model, and new ways of working seemingly every week. I avoided scrolling on Twitter/LinkedIn as staying up to date was feeling like a full time job after working my own job. Recently, this has started to shift as I've shifted to being a doer. I prefer to start simple, and only learn something new once my current setup stops working for me. At work, I have been lucky to have the room to play and explore.
 
-**Harnesses**: I've moved between Claude Code, Pi, and now Antigravity.
+**Finding the right tool**: This year I went from asking AI for information to it actually doing whole tasks for me. While I'm not as "AI-pilled" as many in the industry are, I do want to be more hands off with my technical work while I focus more on understanding, verifying, and designing the higher level system. There are a lot of different workflows, methodologies, and tools I've played with (Claude Code, Pi, Antigravity) throughout the year.
 
-**Skills, CLIs, and MCP**: My side passion project at work is maintaining an MCP server for my team's platform. I believe there's so much potential here for both humans and agents, and the work is in building the right primitives to support them. I like to periodically check Stripe's MCP server [docs](https://docs.stripe.com/mcp) to see how their tool structure evolves (there's always a big change), and I keep up with FastMCP, which went from v2 to v4 in less than a year. On the skills side, I've been getting use out of [Obsidian](https://github.com/obsidianmd/obsidian-skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), and Jira/Confluence. One thing I've realized is that good software engineering practices like proper code structure, maintaining up to date documentation, having programmatic verifiers, and robust testing enable agents to move much faster. These core primitives have gotten a lot of attention especially with software factories being such a hot topic nowadays.
-
-**Development Environments**: I evolved from using an IDE like VSCode -> terminal multiplexer ([Rex](https://www.superlogical.com/rex) specifically). I've also been rethinking how I organize the files on my laptop so that both my code and my knowledge are more agent friendly. I'm also trying to be more "native" as I'm experimenting more keyboard shortcuts/custom dotfiles to navigate my laptop more efficiently (very work in progress). Creating custom local setups is getting exciting because we can just point agents to set these things up for us! It really is magical to just see things work on demand.
+**Making my laptop my own**: I've also been changing how I work day to day, with more keyboard shortcuts, simpler tools, and better organized files so that both the AI and I can find things. It's very much a work in progress, but the fun part is that I can describe the setup I want and AI will help me build it. It really is magical to see things just work on demand.
 # Favourites
 
 I consumed a lot of interesting ideas this year, so here are my favourites:
 
 > [!quote]- **Video**: the question that changed how I lived
-> I'm very grateful my cycling YouTube binges led me to this video. It goes over many themes that I resonate with: comparison, having joy day-to-day, and recognizing there's no playbook to life.
+> I'm very grateful my cycling YouTube binges led me to this video. It goes over many themes that I resonate with: comparison, having joy day-to-day, and recognizing there's no playbook to life. This video did inspire the Mental section that I discussed above.
 > 
 > ![](https://www.youtube.com/watch?v=Kkmw-jW-6-4)
 
