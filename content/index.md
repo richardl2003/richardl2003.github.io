@@ -15,8 +15,8 @@ Every so often I write reflections, to notice my lived experience and not take i
 
 **If you're staying a while:**
 
-- [[weekly-update-12|The last board game night, and other quiet endings]]
-- [[family-day-2026|What a $500 hockey stick taught me about my parents]]
-- [[weekly-update-9|Coffee with my 17-year-old self]]
+- [[year-in-review-2026|2026 Year-In-Review]]
+- [[year-in-review-2025|2025 Year-In-Review]]
+- [[family-day-2026|Family Day]]
 
 \- Richard
