@@ -1,5 +1,6 @@
 ---
 title: Closing Chapters
+description: "Letting go of university life"
 date: 2026-04-12
 tags:
   - evergreen

@@ -5,18 +5,12 @@ aliases:
   - about
 ---
 
-I'm Richard. I live in Toronto, and I build AI tools at [RBC Borealis](https://rbcborealis.com/).
+## Hi, I'm Richard.
 
-The question I keep coming back to is a small one: how do I enjoy the regular, ordinary days?
+I'm a cloud infrastructure engineer at [RBC Borealis](https://rbcborealis.com/) in Toronto, and I love building on AWS, Azure and Databricks.
 
-These days, a lot of that comes from triathlon. I'm a big enthusiast and still very much a work in progress, especially in the water. I love waking up with energy, getting a swim, ride, or run in, and carrying that into work and time with the people around me.
+Outside of work I'm an aspiring triathlete, chef and barista. So far that's meant a few big gulps of Lake Ontario, meal prep things and very inconsistent latte art.
 
-Every so often I write reflections, to notice my lived experience and not take it for granted.
+This is the part of my Obsidian vault that's public. Some places to start:
 
-**If you're staying a while:**
-
-- [[year-in-review-2026|2026 Year-In-Review]]
-- [[year-in-review-2025|2025 Year-In-Review]]
-- [[family-day-2026|Family Day]]
-
-\- Richard
+- [[starred|My starred writing]], the posts I'd show you first

@@ -2,6 +2,7 @@
 tags:
   - reflection
 title: Family Day
+starred: true
 description: Reflections on family, gratitude, and communication through the lens of childhood sacrifices and adult perspective.
 date: 2026-02-16
 aliases:

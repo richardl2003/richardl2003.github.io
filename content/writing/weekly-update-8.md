@@ -1,5 +1,6 @@
 ---
 title: Why
+description: "Asking why before what and how"
 date: 2026-03-16
 tags:
   - evergreen

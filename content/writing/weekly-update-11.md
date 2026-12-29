@@ -1,5 +1,6 @@
 ---
 title: BAU
+description: "A stressful week of small tasks"
 date: 2026-04-05
 tags:
   - evergreen

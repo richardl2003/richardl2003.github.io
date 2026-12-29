@@ -1,5 +1,6 @@
 ---
 title: How I View Fulfillment
+description: "Comparing jobs with other new grads"
 tags:
   - evergreen
 date: 2026-02-07

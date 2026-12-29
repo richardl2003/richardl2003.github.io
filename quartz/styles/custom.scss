@@ -1,162 +1,713 @@
-@use "./variables.scss" as *;
+// The "window" frame (components/frames/WindowFrame.tsx): two rounded boxes on a plain page, an
+// introduction and a window styled after a minimal Obsidian vault. Most colours are
+// theme.colors in quartz.config.yaml; the ones Quartz has no name for are here.
+:root {
+  --page: #dfe3dd;
+  --box: #f3f5f1;
+  --active: #e6e9e3;
+  --dot: #a9aea6;
+  --tint: color-mix(in oklab, var(--secondary) 17%, var(--box));
 
-// "reading" frame: a top bar over one column (components/frames/ReadingFrame.tsx)
-.page[data-frame="reading"] > #quartz-body {
-  display: block;
-  box-sizing: border-box;
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+  // The system's own font, as in the vault. (The fonts named in quartz.config.yaml only draw the
+  // link preview images.)
+  --siteFont:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+}
 
-  .topbar {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 0;
-    padding: 1.75rem 0;
+:root[saved-theme="dark"] {
+  --page: #0e100e;
+  --box: #1a1c19;
+  --active: #2a2e29;
+  --dot: #6c7169;
+}
 
-    .page-title {
-      margin: 0;
-      font-size: 1.1rem;
-      white-space: nowrap;
+$stacked: "(max-width: 1120px)"; // the introduction sits above the window
+$narrow: "(max-width: 860px)"; // no room for the links panel
+// one thing at a time: the home page lists posts, a post is a page. Also phones on their side.
+$phone: "(max-width: 640px), (max-width: 1120px) and (max-height: 500px) and (pointer: coarse)";
+$touch: "(pointer: coarse)"; // fingers need bigger buttons
+
+// Only where there is a pointer to hover with: on a touch screen it would stay after a tap.
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
     }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      margin-left: auto;
-
-      a {
-        font-family: var(--headerFont);
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--darkgray);
-
-        &:hover,
-        &[aria-current] {
-          color: var(--dark);
-        }
-
-        &[aria-current] {
-          text-decoration: underline;
-          text-decoration-color: var(--secondary);
-          text-decoration-thickness: 2px;
-          text-underline-offset: 6px;
-        }
-      }
-    }
-
-    .search {
-      min-width: 0;
-      max-width: none;
-    }
-
-    // Search as a plain icon, lined up with the dark mode toggle
-    .search-button {
-      width: 20px;
-      height: 20px;
-      padding: 0;
-      border: none;
-      background: none;
-
-      > p {
-        display: none;
-      }
-
-      svg {
-        width: 16px;
-        min-width: 16px;
-        margin: 0;
-      }
-    }
-
-    .darkmode {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-
-      svg {
-        position: static;
-      }
-    }
-
-    @media all and ($mobile) {
-      gap: 1rem;
-      padding: 1.25rem 0;
-
-      nav {
-        gap: 1rem;
-      }
-    }
-  }
-
-  .page-header {
-    margin: 2.5rem 0 0;
-
-    @media all and ($mobile) {
-      margin-top: 1rem;
-    }
-  }
-
-  .article-title {
-    font-size: 2.1rem;
-    line-height: 1.2;
-    margin-top: 0;
-  }
-
-  .center > article {
-    font-size: 1.125rem;
-
-    p,
-    li {
-      line-height: 1.75;
-    }
-  }
-
-  .page-footer {
-    margin-top: 3rem;
   }
 }
 
-// Post lists (recent writing, /writing, tag pages): one full-width row per post, title at the
-// start and date at the end
-.page[data-frame="reading"] {
-  .recent-ul,
-  .section-ul {
-    margin: 1rem 0 0;
-    padding: 0;
+body {
+  background: var(--page);
+  font-family: var(--siteFont);
+
+  :is(h1, h2, h3, h4, h5, h6, thead, .popover-inner) {
+    font-family: inherit;
   }
 
-  .recent-li,
-  .section-li {
+  :is(code, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+// A page opens at its top at once, instead of scrolling up to it.
+html {
+  scroll-behavior: auto;
+}
+
+// the "page not found" page
+.page[data-frame="minimal"] {
+  max-width: 640px;
+  padding: 48px 24px;
+}
+
+// a preview of a page, on hovering a link to it
+.popover-inner {
+  font-size: 15px;
+  line-height: 1.55;
+
+  .note-meta {
+    margin-top: 0;
+    color: var(--gray);
+  }
+
+  :is(h1, h2, h3) {
+    margin: 1.2em 0 0.4em;
+    font-size: 17px;
+  }
+
+  .note-header h1 {
+    margin-top: 0.4em;
+    font-size: 21px;
+  }
+}
+
+.page[data-frame="window"] {
+  max-width: none;
+
+  > #quartz-body {
+    display: grid;
+    grid-template: minmax(0, 1fr) / clamp(300px, 26.5vw, 390px) minmax(0, 1fr);
+    gap: 8px;
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
     margin: 0;
+    padding: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  // Quartz colours text element by element; here it follows the box it is in
+  :is(p, ul, ol, li, a, h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+
+  .note:focus-visible {
+    outline: none;
+  }
+
+  [hidden] {
+    display: none;
+  }
+}
+
+.page[data-frame="window"] .intro {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: clamp(28px, 5.4vh, 56px) clamp(24px, 2.3vw, 36px);
+  border-radius: 16px;
+  background: var(--box);
+  color: color-mix(in oklab, var(--gray) 85%, var(--dark));
+  font-size: 16.5px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+
+    > a {
+      display: none;
+    }
+  }
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  a {
+    padding: 0;
+    background: none;
+    font-weight: inherit;
+    color: var(--dark);
+    text-decoration: underline 1px var(--dot);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .external-icon {
+    display: none;
+  }
+
+  .intro-text ul {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 16px;
+
+    a {
+      font-weight: 600;
+    }
+  }
+
+  footer {
+    min-width: 0;
+    margin: auto 0 0;
+    padding-top: 18px;
+    opacity: 1;
+
+    > p {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 0;
+    }
+  }
+}
+
+.page[data-frame="window"] .window {
+  display: grid;
+  grid-template: 42px minmax(0, 1fr) / 274px minmax(0, 1fr) 208px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--light);
+  color: var(--darkgray);
+
+  .bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--lightgray);
+    background: var(--box);
+  }
+
+  .bar button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 30px;
+    margin: 0;
+    border-radius: 5px;
+    color: var(--gray);
+
+    &:not(:disabled) {
+      @include hover {
+        background: var(--active);
+        color: var(--dark);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .bar .darkmode svg {
+    top: auto;
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .bar-home,
+  .bar-posts {
+    display: none;
+    flex: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--dark);
+
+    @include hover {
+      background: var(--active);
+    }
+  }
+
+  .tabs {
+    display: flex;
+    flex: 1;
+    align-self: end;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+  }
+
+  .tab {
+    display: flex;
+    flex: 0 1 190px;
+    align-items: center;
+    min-width: 0;
+    height: 34px;
+    border-radius: 7px 7px 0 0;
+    color: var(--gray);
+
+    > :is(a, span) {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 4px 6px 12px;
+      overflow: hidden;
+      font-weight: 400;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > button {
+      width: 24px;
+      height: 24px;
+      margin-right: 5px;
+    }
+
+    &[data-current] {
+      background: var(--light);
+      box-shadow: 0 0 0 1px var(--lightgray);
+      clip-path: inset(-1px -1px 0);
+      color: var(--darkgray);
+    }
+  }
+
+  // ---- the post list -------------------------------------------------------------------------
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: 1px solid var(--lightgray);
+    background: var(--box);
+
+    input {
+      flex: none;
+      box-sizing: border-box;
+      height: 34px;
+      margin: 10px 10px 8px;
+      padding: 0 10px;
+      border: 1px solid var(--lightgray);
+      border-radius: 6px;
+      background: var(--light);
+      font: inherit;
+      color: inherit;
+
+      &::placeholder {
+        color: var(--gray);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      margin: 0;
+      padding: 12px 8px 5px;
+      background: var(--box);
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    a {
+      display: block;
+      padding: 6px 8px 7px;
+      border-radius: 6px;
+      font-weight: 400;
+      line-height: 1.32;
+
+      @include hover {
+        background: var(--active);
+      }
+
+      &[aria-current] {
+        background: var(--tint);
+
+        span {
+          color: inherit;
+        }
+      }
+    }
+
+    b {
+      display: block;
+      font-weight: 600;
+
+      svg {
+        width: 12px;
+        height: 12px;
+        margin-left: 5px;
+        fill: var(--secondary);
+      }
+    }
+
+    span {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 13.5px;
+      color: var(--gray);
+    }
+
+    mark {
+      background: none;
+      font-weight: 650;
+      color: var(--secondary);
+    }
+  }
+
+  .list,
+  .results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 8px 14px;
+  }
+
+  .places {
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--lightgray);
 
-    > .section {
+    a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+
+    svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    span {
+      margin-left: auto;
+    }
+  }
+
+  // ---- the links panel -----------------------------------------------------------------------
+
+  .links {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 12px 20px;
+    border-left: 1px solid var(--lightgray);
+    background: var(--box);
+
+    h2 {
+      margin: 14px 4px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    li a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-weight: 400;
+
+      @include hover {
+        background: var(--active);
+      }
+    }
+
+    b {
+      display: block;
+      font-weight: 600;
+    }
+
+    span {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--gray);
+    }
+  }
+
+  .map {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    line {
+      stroke: var(--lightgray);
+      stroke-width: 1.2;
+
+      &.near {
+        stroke: var(--secondary);
+        stroke-width: 1.6;
+      }
+    }
+
+    a:focus-visible {
+      outline: none;
+    }
+
+    .dot {
+      fill: var(--dot);
+    }
+
+    .near .dot {
+      fill: var(--secondary);
+    }
+
+    .here .dot {
+      fill: var(--dark);
+    }
+
+    a:is(.hot, :hover, :focus-visible) .dot {
+      stroke: var(--dark);
+      stroke-width: 2;
+    }
+  }
+
+  .map-name {
+    height: 22px;
+    margin: 0 0 10px;
+    overflow: hidden;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--gray);
+  }
+
+  .links-none {
+    margin: 12px 4px;
+    color: var(--gray);
+  }
+
+  // ---- the page itself -----------------------------------------------------------------------
+
+  .note {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding: 26px 26px 90px;
+    font-size: 16px;
+    line-height: 1.6;
+
+    > * {
+      box-sizing: border-box;
+      width: min(100%, 640px);
+      margin-inline: auto;
+    }
+  }
+
+  .note-header h1 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+
+    a {
+      font-weight: inherit;
+    }
+  }
+
+  .note-meta {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--gray);
+  }
+
+  .note-more {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--lightgray);
+  }
+
+  .note article {
+    margin-top: 24px;
+
+    :is(h1, h2, h3, h4, h5, h6) {
+      margin: 1.7em 0 0.4em;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 650;
+      color: var(--dark);
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    h3 {
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    :is(ul, ol) {
+      margin: 0 0 1em;
+      padding-left: 1.4em;
+
+      :is(ul, ol) {
+        margin-bottom: 0;
+      }
+    }
+
+    li {
+      margin-bottom: 0.35em;
+    }
+  }
+
+  // links in running text
+  :is(.note article, .note-meta, .note-more, .rows) a {
+    padding: 0;
+    background: none;
+    font-weight: inherit;
+    color: var(--secondary);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--tertiary);
+    }
+
+    &[role="anchor"] {
+      text-decoration: none;
+    }
+  }
+
+  .external-icon {
+    display: none;
+  }
+
+  // ---- starred writing, and Quartz's own lists (/writing, tags) ------------------------------
+
+  .rows {
+    margin-top: 24px;
+
+    li {
+      padding: 15px 0 16px;
+      border-top: 1px solid var(--lightgray);
+    }
+
+    h2 {
+      margin: 0 0 3px;
+      font-size: 16.5px;
+      line-height: 1.35;
+      font-weight: 650;
+
+      a {
+        color: var(--dark);
+        text-decoration-color: var(--dot);
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .note-meta {
+      margin-top: 5px;
+    }
+  }
+
+  .section-ul {
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+    }
+
+    .section {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0.75rem 0;
+      padding: 10px 0;
+      border-top: 1px solid var(--lightgray);
     }
 
-    .desc > :is(h2, h3) {
+    h3 {
       margin: 0;
-      font-size: 1.12rem;
-
-      > a {
-        padding: 0;
-        background: none;
-      }
     }
 
     .meta {
-      order: 1; // /writing has the date first in its markup
-      flex-shrink: 0;
+      order: 1;
+      flex: none;
       margin: 0;
-      font-size: 1rem;
       color: var(--gray);
       opacity: 1;
     }
@@ -165,38 +716,411 @@
       display: none;
     }
   }
-}
 
-.page[data-frame="reading"] .page-footer > .graph {
-  margin-top: 3rem;
+  // ---- library -------------------------------------------------------------------------------
 
-  > .graph-outer {
-    height: 26rem;
-    margin-top: 1rem;
+  .lists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: -4px auto 22px;
+
+    a {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--gray);
+
+      &:first-child {
+        margin-left: -10px;
+      }
+
+      @include hover {
+        background: var(--active);
+        color: var(--darkgray);
+      }
+
+      &[aria-current] {
+        background: var(--tint);
+        font-weight: 600;
+        color: var(--darkgray);
+      }
+    }
+  }
+
+  .lists ~ article {
+    :is(h2, h3) {
+      margin: 26px 0 5px;
+      font-size: 16px;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flow-root;
+      margin: 0;
+      padding: 5px 0;
+    }
+  }
+
+  .entry-by {
+    color: var(--gray);
+  }
+
+  .note article a.entry-note {
+    float: right;
+    margin-left: 18px;
+    font-size: 15px;
+    line-height: inherit;
+  }
+
+  .note .giscus {
+    margin-top: 56px;
   }
 }
 
-.graph-hint {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--darkgray);
-  opacity: 0.8;
+// ---- what is shown: the reader's buttons, then the screen's size -------------------------------
+
+[data-window="full"] .page[data-frame="window"] {
+  > #quartz-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .window .bar-home {
+    display: block;
+  }
 }
 
-// The graph's lines, in --lightgray by default, barely show on this background
-.graph-view.color-line {
-  color: color-mix(in srgb, var(--gray) 45%, var(--light));
+[data-no-list] .page[data-frame="window"] .window {
+  grid-template-columns: 0 minmax(0, 1fr) 208px;
+
+  .files {
+    visibility: hidden;
+    border: 0;
+  }
 }
 
-// "See N more" under the recent writing list
-.recent-notes > p > a {
-  color: var(--darkgray);
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  opacity: 0.7;
+[data-no-links] .page[data-frame="window"] .window {
+  grid-template-columns: 274px minmax(0, 1fr) 0;
 
-  &:hover {
-    opacity: 1;
+  .links {
+    visibility: hidden;
+    border: 0;
+  }
+}
+
+[data-no-list][data-no-links] .page[data-frame="window"] .window {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+}
+
+@media #{$stacked} {
+  .page[data-frame="window"] {
+    > #quartz-body {
+      grid-template: auto auto / minmax(0, 1fr);
+      height: auto;
+      min-height: 0;
+    }
+
+    .intro {
+      padding: 34px 32px 28px;
+
+      p {
+        max-width: 36em;
+      }
+
+      footer {
+        margin: 0;
+        padding-top: 4px;
+      }
+    }
+
+    .window {
+      height: min(780px, 92vh);
+    }
+
+    .window .bar [data-do="size"] {
+      display: none;
+    }
+  }
+
+  // the home page always has it, whatever size the window was: there is no button for that here
+  body[data-slug="index"] .page[data-frame="window"] .intro {
+    display: flex;
+  }
+
+  // away from the home page, the window has the screen to itself
+  body:not([data-slug="index"]) .page[data-frame="window"] {
+    > #quartz-body {
+      gap: 0;
+    }
+
+    .intro {
+      display: none;
+    }
+
+    .window .bar-home {
+      display: block;
+    }
+
+    .window {
+      height: calc(100vh - 16px);
+      height: calc(100svh - 16px);
+    }
+  }
+}
+
+@media #{$narrow} {
+  html .page[data-frame="window"] .window {
+    grid-template-columns: 252px minmax(0, 1fr) 0;
+
+    .links {
+      visibility: hidden;
+      border: 0;
+    }
+
+    .bar [data-do="links"] {
+      display: none;
+    }
+  }
+
+  html[data-no-list] .page[data-frame="window"] .window {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+  }
+}
+
+@media #{$touch} {
+  .page[data-frame="window"] .window {
+    grid-template-rows: 48px minmax(0, 1fr);
+
+    .bar button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .bar-home {
+      padding: 11px 8px;
+    }
+
+    .tab {
+      height: 40px;
+
+      > button {
+        width: 40px;
+        height: 40px;
+        margin-right: 0;
+      }
+    }
+
+    // iOS zooms in on a field with smaller text
+    .files input {
+      height: 44px;
+      font-size: 16px;
+    }
+
+    .places a {
+      padding: 11px 8px;
+    }
+  }
+}
+
+@media #{$phone} {
+  // room for the bar above a linked heading; Quartz leaves it only up to 800px wide
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  html .page[data-frame="window"] {
+    .intro {
+      padding: 28px 22px 24px;
+    }
+
+    .window {
+      display: block;
+      height: auto;
+
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        height: 48px;
+
+        > * {
+          display: none;
+        }
+
+        > .bar-home {
+          display: none;
+        }
+
+        > .bar-posts,
+        > :has(.darkmode) {
+          display: block;
+        }
+
+        > :has(.darkmode) {
+          margin-left: auto;
+        }
+
+        .darkmode {
+          width: 44px;
+          height: 44px;
+        }
+      }
+
+      .bar-posts {
+        padding: 11px 10px;
+        color: var(--secondary);
+      }
+
+      .files {
+        visibility: visible;
+        border: 0;
+        scroll-margin-top: -56px; // the home page has no bar to leave those 64px for
+
+        // A search with few results must not make the page so short that it scrolls back up: that
+        // moves the search box under the phone's keyboard.
+        &:has(.results:not([hidden])) {
+          min-height: 100vh;
+        }
+
+        input {
+          height: 44px;
+          margin: 12px 12px 6px;
+          font-size: 16px;
+        }
+
+        h2 {
+          padding-top: 16px;
+          font-size: 14px;
+        }
+
+        a {
+          padding: 9px 8px;
+          font-size: 17px;
+
+          span {
+            font-size: 15px;
+          }
+
+          &[aria-current] {
+            background: none;
+
+            span {
+              color: var(--gray);
+            }
+          }
+        }
+      }
+
+      .list,
+      .results {
+        overflow: visible;
+        padding: 0 10px 16px;
+      }
+
+      .places a {
+        padding: 10px 8px;
+      }
+
+      .note {
+        overflow: visible;
+        padding: 26px 20px 44px;
+        font-size: 17px;
+      }
+
+      .links {
+        visibility: visible;
+        overflow: visible;
+        padding: 18px 20px 40px;
+        border-top: 1px solid var(--lightgray);
+      }
+
+      .map {
+        max-width: 380px;
+        margin: auto;
+      }
+
+      .lists {
+        gap: 0;
+
+        a {
+          padding: 7px 8px;
+
+          &:first-child {
+            margin-left: -8px;
+          }
+        }
+      }
+    }
+  }
+
+  // the home page is the introduction and the list; every other page is just that page
+  body[data-slug="index"] .page[data-frame="window"] {
+    .window > :is(.note, .links),
+    .window .bar > .bar-posts {
+      display: none;
+    }
+
+    // its dark mode button is level with the introduction's heading
+    > #quartz-body {
+      position: relative;
+    }
+
+    .window .bar {
+      display: contents;
+    }
+
+    .bar > :has(.darkmode) {
+      position: absolute;
+      top: 30px;
+      right: 16px;
+    }
+  }
+
+  body:not([data-slug="index"]) .page[data-frame="window"] {
+    > #quartz-body {
+      padding: 0;
+    }
+
+    .window {
+      min-height: 100vh;
+      height: auto;
+      overflow: visible;
+      border-radius: 0;
+    }
+
+    .window > .files {
+      display: none;
+    }
+  }
+}
+
+@media (scripting: none) {
+  .page[data-frame="window"] :is(.bar button, .files input) {
+    display: none;
+  }
+}
+
+@media print {
+  .page[data-frame="window"] {
+    :is(.intro, .bar, .files, .links, .giscus) {
+      display: none;
+    }
+
+    > #quartz-body,
+    .window,
+    .note {
+      display: block;
+      height: auto;
+      overflow: visible;
+    }
   }
 }

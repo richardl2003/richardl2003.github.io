@@ -1,5 +1,6 @@
 ---
 title: 2026 Year-In-Review
+starred: true
 description: Looking back on a year of evolution across all aspects of my life.
 tags:
   - reflection

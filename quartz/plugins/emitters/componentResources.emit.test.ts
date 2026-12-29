@@ -2,38 +2,20 @@ import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { registerHooks } from "node:module"
 import test, { after, describe } from "node:test"
 import { createContext, runInContext } from "node:vm"
 import type { BuildCtx } from "../../util/ctx"
 import type { QuartzComponent } from "../../components/types"
 import type { StaticResources } from "../../util/resources"
 import type { GlobalConfiguration } from "../../cfg"
+import { stubBundledImports } from "../../util/stubBundledImports"
 
 // The emitter imports SCSS and inline browser scripts that esbuild bundles in a real build. Under
 // tsx each one is replaced by a marker: `.stub-<name>{--stub:<name>}` for SCSS, `window.__stub_<name>`
 // for scripts, so the tests can tell where each one ends up.
-registerHooks({
-  load(url, context, next) {
-    const name = path.basename(new URL(url).pathname).replace(/\.(inline\.ts|scss)$/, "")
-    if (url.endsWith(".scss")) {
-      const css = `.stub-${name.replace(/\W/g, "_")}{--stub:${name.replace(/\W/g, "_")}}`
-      return {
-        format: "module",
-        source: `export default ${JSON.stringify(css)}`,
-        shortCircuit: true,
-      }
-    }
-    if (/\.inline\.ts$/.test(url)) {
-      const js = `window.__stub_${name} = 1`
-      return {
-        format: "module",
-        source: `export default ${JSON.stringify(js)}`,
-        shortCircuit: true,
-      }
-    }
-    return next(url, context)
-  },
+stubBundledImports((name, type) => {
+  const id = name.replace(/\W/g, "_")
+  return type === "scss" ? `.stub-${id}{--stub:${id}}` : `window.__stub_${id} = 1`
 })
 const { ComponentResources } = await import("./componentResources")
 

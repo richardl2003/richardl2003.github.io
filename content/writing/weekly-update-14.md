@@ -1,5 +1,6 @@
 ---
 title: Japan
+description: "Two weeks away with four friends"
 date: 2026-05-10
 tags:
   - evergreen

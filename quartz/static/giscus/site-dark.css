@@ -101,43 +101,43 @@ main .gsc-loading-image {
 /* This site's colours (theme.colors in quartz.config.yaml), over Quartz's dark.css above.
  * The comment box is an iframe, so it can't read the site's CSS variables. */
 main {
-  --color-btn-text: #b8aea3;
-  --color-btn-bg: #211d1a;
-  --color-btn-border: #352f2a;
-  --color-btn-hover-bg: #352f2a;
-  --color-btn-hover-border: #352f2a;
-  --color-btn-active-bg: #352f2a;
-  --color-btn-active-border: #352f2a;
-  --color-btn-selected-bg: #352f2a;
-  --color-btn-primary-text: #161412;
-  --color-btn-primary-bg: #c6a27e;
-  --color-btn-primary-border: #c6a27e;
-  --color-btn-primary-hover-bg: #dfc2a4;
-  --color-btn-primary-hover-border: #dfc2a4;
-  --color-btn-primary-selected-bg: #c6a27e;
-  --color-btn-primary-disabled-text: #161412;
-  --color-btn-primary-disabled-bg: #756b62;
-  --color-btn-primary-disabled-border: #756b62;
-  --color-segmented-control-bg: #211d1a;
-  --color-segmented-control-button-bg: #161412;
-  --color-segmented-control-button-selected-border: #756b62;
-  --color-fg-default: #f4efe9;
-  --color-fg-muted: #b8aea3;
-  --color-fg-subtle: #b8aea3;
-  --color-canvas-default: #161412;
-  --color-canvas-overlay: #161412;
-  --color-canvas-inset: #211d1a;
-  --color-canvas-subtle: #211d1a;
-  --color-border-default: #352f2a;
-  --color-border-muted: #352f2a;
-  --color-accent-fg: #c6a27e;
-  --color-accent-emphasis: #c6a27e;
-  --color-accent-muted: #756b62;
-  --color-accent-subtle: #211d1a;
+  --color-btn-text: #9da299;
+  --color-btn-bg: #1a1c19;
+  --color-btn-border: #31352f;
+  --color-btn-hover-bg: #31352f;
+  --color-btn-hover-border: #31352f;
+  --color-btn-active-bg: #31352f;
+  --color-btn-active-border: #31352f;
+  --color-btn-selected-bg: #31352f;
+  --color-btn-primary-text: #20231f;
+  --color-btn-primary-bg: #97bdd0;
+  --color-btn-primary-border: #97bdd0;
+  --color-btn-primary-hover-bg: #bdd6e2;
+  --color-btn-primary-hover-border: #bdd6e2;
+  --color-btn-primary-selected-bg: #97bdd0;
+  --color-btn-primary-disabled-text: #20231f;
+  --color-btn-primary-disabled-bg: #6c7169;
+  --color-btn-primary-disabled-border: #6c7169;
+  --color-segmented-control-bg: #1a1c19;
+  --color-segmented-control-button-bg: #20231f;
+  --color-segmented-control-button-selected-border: #6c7169;
+  --color-fg-default: #f0f2ed;
+  --color-fg-muted: #9da299;
+  --color-fg-subtle: #9da299;
+  --color-canvas-default: #20231f;
+  --color-canvas-overlay: #20231f;
+  --color-canvas-inset: #1a1c19;
+  --color-canvas-subtle: #1a1c19;
+  --color-border-default: #31352f;
+  --color-border-muted: #31352f;
+  --color-accent-fg: #97bdd0;
+  --color-accent-emphasis: #97bdd0;
+  --color-accent-muted: #6c7169;
+  --color-accent-subtle: #1a1c19;
 }
 
 /* giscus's own placeholder grey is too faint on these backgrounds */
 main textarea::placeholder {
-  color: #b8aea3;
+  color: #9da299;
   opacity: 1;
 }

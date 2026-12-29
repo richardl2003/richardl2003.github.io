@@ -1,5 +1,6 @@
 ---
 title: Roles & Responsibilities
+description: "Team Canada and RBC's new AI group"
 tags:
   - evergreen
 date: 2026-02-21

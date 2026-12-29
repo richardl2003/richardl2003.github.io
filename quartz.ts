@@ -1,45 +1,61 @@
-import { RecentNotes } from "@quartz-community/recent-notes/components"
 import CommentsThemeSync from "./quartz/components/CommentsThemeSync"
-import ConditionalRender from "./quartz/components/ConditionalRender"
-import GraphHint from "./quartz/components/GraphHint"
-import { ReadingFrame } from "./quartz/components/frames/ReadingFrame"
+import WindowScript from "./quartz/components/WindowScript"
+import { WindowFrame } from "./quartz/components/frames/WindowFrame"
 import { frameRegistry } from "./quartz/components/frames/registry"
-import { QuartzComponent } from "./quartz/components/types"
 import { registerCondition } from "./quartz/plugins/loader/conditions"
+import { LinkPreviews } from "./quartz/plugins/emitters/linkPreviews"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+import { Element, RootContent } from "hast"
+import { visit } from "unist-util-visit"
+import { FullSlug, normalizeHastElement } from "./quartz/util/path"
+import { dressList, hasEntries, isList, isPost, siteOf } from "./quartz/util/site"
 
-// Before the config loads, so `template: reading` in quartz.config.yaml resolves.
-frameRegistry.register(ReadingFrame.name, ReadingFrame, "quartz.ts")
-
-const isPost = (slug?: string) => !!slug?.startsWith("writing/") && slug !== "writing/index"
+// Before the config loads, so `template: window` in quartz.config.yaml resolves.
+frameRegistry.register(WindowFrame.name, WindowFrame, "quartz.ts")
 registerCondition("is-post", ({ fileData }) => isPost(fileData.slug))
 
 const config = await loadQuartzConfig()
-export default config
 
-// Here rather than in quartz.config.yaml because `filter` is a function.
-const recentWriting = RecentNotes({
-  title: "Recent Writing",
-  limit: 5,
-  showTags: false,
-  linkToMore: "writing/",
-  filter: (f) => isPost(f.slug),
-}) as QuartzComponent
+// A library list goes live with its first entry.
+config.plugins.filters.push({
+  name: "EmptyLibraryLists",
+  shouldPublish: (_ctx, [tree, file]) => !isList(file.data.slug) || hasEntries(tree),
+})
+
+config.plugins.transformers.push({
+  name: "WindowContent",
+  renderTransforms: () => ({
+    before: [
+      // The home page shows the newest post; its own text is the introduction beside the window.
+      (root, slug, { allFiles }) => {
+        const newest = siteOf(allFiles).posts[0]
+        if (slug !== "index" || !newest?.htmlAst) return
+        root.children = newest.htmlAst.children.map(
+          (node) =>
+            normalizeHastElement(node as Element, slug as FullSlug, newest.slug!) as RootContent,
+        )
+      },
+      (root, slug) => {
+        if (isList(slug)) dressList(root)
+      },
+      // Videos load when scrolled to, not with the page: each YouTube embed is over 1 MB.
+      (root) =>
+        visit(root, "element", (node) => {
+          if (node.tagName === "iframe") node.properties.loading = "lazy"
+        }),
+    ],
+  }),
+})
+
+// The image shown when a link to the site is shared, in the site's own look.
+config.plugins.emitters = config.plugins.emitters.map((emitter) =>
+  emitter.name === "CustomOgImages" ? LinkPreviews() : emitter,
+)
+export default config
 
 const base = await loadQuartzLayout()
 export const layout = await loadQuartzLayout({
   defaults: {
-    afterBody: [
-      ConditionalRender({
-        component: recentWriting,
-        condition: ({ fileData }) => fileData.slug === "index",
-      }),
-      ...(base.defaults.afterBody ?? []),
-      CommentsThemeSync(),
-      ConditionalRender({
-        component: GraphHint(),
-        condition: ({ fileData }) => fileData.slug === "index",
-      }),
-    ],
+    afterBody: [...(base.defaults.afterBody ?? []), CommentsThemeSync(), WindowScript()],
   },
 })

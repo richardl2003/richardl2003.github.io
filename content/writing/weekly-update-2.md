@@ -1,5 +1,6 @@
 ---
 title: Reflect
+description: "Consuming less, thinking more"
 tags:
   - evergreen
 date: 2026-02-01
