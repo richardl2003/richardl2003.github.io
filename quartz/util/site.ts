@@ -23,6 +23,8 @@ export const isList = (slug?: string) => !!slug && /^library\/(?!index$)[^/]+$/.
 
 export const titleOf = (file: File) => file.frontmatter?.title ?? file.slug ?? ""
 export const dateOf = (file: File) => realDate(file, file.defaultDateType as string | undefined)
+export const longDate = (date: Date) =>
+  date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
 const time = (file: File) => dateOf(file)?.getTime() ?? 0
 const simple = (file: File) => simplifySlug(file.slug as FullSlug)
 
@@ -187,7 +189,7 @@ export function layoutGraph(ids: string[], edges: [string, string][]): Map<strin
   return result
 }
 
-const textOf = (node: Root | RootContent | ElementContent): string =>
+export const textOf = (node: Root | RootContent | ElementContent): string =>
   node.type === "text" ? node.value : "children" in node ? node.children.map(textOf).join("") : ""
 
 const isElement = (node: RootContent | ElementContent | undefined): node is Element =>

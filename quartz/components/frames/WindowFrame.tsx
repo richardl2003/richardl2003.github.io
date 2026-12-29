@@ -13,6 +13,7 @@ import {
   isList,
   isNote,
   isPost,
+  longDate,
   mentionOf,
   openingOf,
   siteOf,
@@ -28,8 +29,6 @@ const Icon = ({ children }: { children: ComponentChildren }) => (
   </svg>
 )
 
-const longDate = (date: Date) =>
-  date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
 const month = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long" })
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`
 

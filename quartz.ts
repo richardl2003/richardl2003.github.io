@@ -3,6 +3,7 @@ import WindowScript from "./quartz/components/WindowScript"
 import { WindowFrame } from "./quartz/components/frames/WindowFrame"
 import { frameRegistry } from "./quartz/components/frames/registry"
 import { registerCondition } from "./quartz/plugins/loader/conditions"
+import { LinkPreviews } from "./quartz/plugins/emitters/linkPreviews"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { Element, RootContent } from "hast"
 import { visit } from "unist-util-visit"
@@ -45,6 +46,11 @@ config.plugins.transformers.push({
     ],
   }),
 })
+
+// The image shown when a link to the site is shared, in the site's own look.
+config.plugins.emitters = config.plugins.emitters.map((emitter) =>
+  emitter.name === "CustomOgImages" ? LinkPreviews() : emitter,
+)
 export default config
 
 const base = await loadQuartzLayout()

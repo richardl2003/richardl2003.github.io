@@ -72,4 +72,5 @@ Add a file to `content/library/`, for example `recipes.md`, with a `title` and a
 - `quartz/components/frames/WindowFrame.tsx`: what is on the page
 - `quartz/util/site.ts`: what counts as a post, a list or a note, and the map's layout
 - `quartz/components/scripts/window.inline.ts`: tabs, search and keys
+- `quartz/plugins/emitters/linkPreviews.tsx`: the image shown when a link is shared
 - `quartz/styles/custom.scss` and the colours in `quartz.config.yaml`: the look
