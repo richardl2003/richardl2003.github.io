@@ -985,6 +985,12 @@ html {
         border: 0;
         scroll-margin-top: -56px; // the home page has no bar to leave those 64px for
 
+        // A search with few results must not make the page so short that it scrolls back up: that
+        // moves the search box under the phone's keyboard.
+        &:has(.results:not([hidden])) {
+          min-height: 100vh;
+        }
+
         input {
           height: 44px;
           margin: 12px 12px 6px;
