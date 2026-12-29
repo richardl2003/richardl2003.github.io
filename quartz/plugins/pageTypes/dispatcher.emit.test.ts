@@ -2,7 +2,6 @@ import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { registerHooks } from "node:module"
 import test, { after, describe } from "node:test"
 import { h } from "preact"
 import type { BuildCtx } from "../../util/ctx"
@@ -13,17 +12,11 @@ import type { StaticResources } from "../../util/resources"
 import type { ChangeEvent } from "../types"
 import type { Element, Root } from "hast"
 import { toHtml } from "hast-util-to-html"
+import { stubBundledImports } from "../../util/stubBundledImports"
 
 // Rendering a page imports components with SCSS and inline browser scripts, which esbuild bundles
 // in a real build; under tsx they are stubbed out.
-registerHooks({
-  load(url, context, next) {
-    if (url.endsWith(".scss") || /\.inline\.ts$/.test(url)) {
-      return { format: "module", source: "export default ''", shortCircuit: true }
-    }
-    return next(url, context)
-  },
-})
+stubBundledImports(() => "")
 const { PageTypeDispatcher } = await import("./dispatcher")
 const { defaultProcessedContent } = await import("../vfile")
 

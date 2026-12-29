@@ -3,21 +3,14 @@ import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { registerHooks } from "node:module"
 import { getSlugOptions, setSlugOptions } from "../../util/path"
 import { getDiagnostics, resetDiagnostics } from "../../util/diagnostics"
+import { stubBundledImports } from "../../util/stubBundledImports"
 import type { QuartzComponent } from "../../components/types"
 
 // loadQuartzConfig imports the built-in emitters, whose SCSS and inline browser scripts esbuild
 // bundles in a real build; under tsx they are stubbed out.
-registerHooks({
-  load(url, context, next) {
-    if (url.endsWith(".scss") || /\.inline\.ts$/.test(url)) {
-      return { format: "module", source: "export default ''", shortCircuit: true }
-    }
-    return next(url, context)
-  },
-})
+stubBundledImports(() => "")
 const { loadQuartzConfig, loadQuartzLayout } = await import("./config-loader")
 
 const names = (list: { name: string }[]) => list.map((p) => p.name)
