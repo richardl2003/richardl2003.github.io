@@ -1,5 +1,6 @@
 ---
 title: Resilience
+description: "Pressure, and deleting social apps"
 date: 2026-05-18
 tags:
   - evergreen

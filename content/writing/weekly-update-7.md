@@ -1,5 +1,6 @@
 ---
 title: Light vs Heavy
+description: "Overthinking \"how's work?\""
 date: 2026-03-07
 tags:
   - evergreen

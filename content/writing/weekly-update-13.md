@@ -1,5 +1,6 @@
 ---
 title: Moneyball
+description: "Baseball scouts, AI and long careers"
 date: 2026-04-19
 tags:
   - evergreen

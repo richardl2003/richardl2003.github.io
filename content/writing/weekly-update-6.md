@@ -1,5 +1,6 @@
 ---
 title: Timeless Advice
+description: "Buffett, reading and uncertainty"
 date: 2026-02-28
 tags:
   - evergreen

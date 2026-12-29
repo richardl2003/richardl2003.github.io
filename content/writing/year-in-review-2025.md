@@ -1,5 +1,6 @@
 ---
 title: 2025 Year-In-Review
+starred: true
 description: Looking back on a year of transition, work, health, and learning after graduating and starting full-time life.
 tags:
   - reflection

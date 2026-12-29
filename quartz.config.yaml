@@ -1,45 +1,52 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
-# Stock Quartz design: everything not listed here comes from quartz.config.default.yaml.
+# Everything not listed here comes from quartz.config.default.yaml. How to add posts, books and
+# so on: WRITING.md.
 extends: default
 configuration:
   pageTitle: Richard Li
   baseUrl: richardyli.com
   theme:
-    fontOrigin: googleFonts
-    cdnCaching: true
+    # Pages use the system font (quartz/styles/custom.scss); these draw the link preview images.
+    fontOrigin: local
     typography:
-      header: Manrope
-      body: Source Serif 4
+      header: Inter
+      body: Inter
       code: JetBrains Mono
     colors:
       lightMode:
-        light: "#fbfaf7"
-        lightgray: "#f4f1eb"
-        gray: "#a79b8f"
-        darkgray: "#6b645b"
-        dark: "#1f1d1a"
-        secondary: "#8a6a4a"
-        tertiary: "#b79574"
-        highlight: rgba(138, 106, 74, 0.08)
-        textHighlight: rgba(138, 106, 74, 0.16)
+        light: "#fcfdfb"
+        lightgray: "#dde1da"
+        gray: "#626961"
+        darkgray: "#262a25"
+        dark: "#1c211b"
+        secondary: "#3b6278"
+        tertiary: "#264859"
+        highlight: rgba(59, 98, 120, 0.08)
+        textHighlight: rgba(59, 98, 120, 0.18)
       darkMode:
-        light: "#161412"
-        lightgray: "#211d1a"
-        gray: "#756b62"
-        darkgray: "#b8aea3"
-        dark: "#f4efe9"
-        secondary: "#c6a27e"
-        tertiary: "#dfc2a4"
-        highlight: rgba(198, 162, 126, 0.1)
-        textHighlight: rgba(198, 162, 126, 0.18)
+        light: "#20231f"
+        lightgray: "#31352f"
+        gray: "#9da299"
+        darkgray: "#dadcd6"
+        dark: "#f0f2ed"
+        secondary: "#97bdd0"
+        tertiary: "#bdd6e2"
+        highlight: rgba(151, 189, 208, 0.1)
+        textHighlight: rgba(151, 189, 208, 0.22)
 plugins:
-  # The home page has no title or date: the sidebar already shows the site name.
+  # The window frame (quartz/components/frames/WindowFrame.tsx) draws these itself.
   - source: "@quartz-community/article-title"
-    layout:
-      condition: not-index
+    enabled: false
   - source: "@quartz-community/content-meta"
-    layout:
-      condition: not-index
+    enabled: false
+  - source: "@quartz-community/search"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/page-title"
+    enabled: false
+  - source: "@quartz-community/table-of-contents"
+    enabled: false
   # A thread per post, in this repo's GitHub Discussions. `comments: false` in a post turns it off.
   - source: "@quartz-community/comments"
     enabled: true
@@ -61,43 +68,10 @@ plugins:
       showFolderCount: false
   - source: "@quartz-community/note-properties"
     enabled: false
-  # Top bar (the "reading" frame): title and nav at the start, search and dark mode at the end.
-  - source: "@quartz-community/search"
-    layout:
-      position: right
-      groupOptions:
-        grow: false
+  # In the window's bar.
   - source: "@quartz-community/darkmode"
     layout:
       position: right
-  # Single column: the table of contents sits collapsed above the post.
-  - source: "@quartz-community/table-of-contents"
-    options:
-      collapseByDefault: true
-    layout:
-      position: beforeBody
-      condition: not-index
-  # Home page only: the whole site, without tags (nearly every post is #evergreen).
-  - source: "@quartz-community/graph"
-    options:
-      localGraph:
-        depth: -1
-        showTags: false
-        focusOnHover: true
-        repelForce: 2
-        linkDistance: 45
-        fontSize: 0.75
-        opacityScale: 4 # titles always visible, not only on hover
-        zoom: true # also lets you drag the canvas; components/GraphHint.tsx keeps page scrolling
-      globalGraph:
-        showTags: false
-        repelForce: 3
-        linkDistance: 90
-        fontSize: 0.9
-        opacityScale: 4
-    layout:
-      position: afterBody
-      condition: is-index
   - source: "@quartz-community/backlinks"
     enabled: false
   - source: "@quartz-community/breadcrumbs"
@@ -111,20 +85,20 @@ plugins:
   - source: "@quartz-community/obsidian-flavored-markdown"
     options:
       strictLineBreaks: true # a single newline stays a space, as in Quartz 4
+  # At the bottom of the introduction.
   - source: "@quartz-community/footer"
     options:
       links:
         Discord Community: null # drop the default link
-        Ideas: /ideas
         GitHub: https://github.com/richardl2003
         LinkedIn: https://www.linkedin.com/in/richardli2003/
 layout:
   byPageType:
     content:
-      template: reading
+      template: window
     folder:
-      template: reading
+      template: window
     tag:
-      template: reading
+      template: window
     bases:
-      template: reading
+      template: window

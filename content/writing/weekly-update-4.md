@@ -1,5 +1,6 @@
 ---
 title: Real Value
+description: "Slow mornings and owning your work"
 tags:
   - evergreen
 date: 2026-02-14

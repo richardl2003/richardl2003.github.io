@@ -1,5 +1,6 @@
 ---
 title: Coffee With My Younger Self
+description: "What I'd tell myself at 17"
 date: 2026-03-22
 tags:
   - evergreen

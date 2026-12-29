@@ -1,5 +1,6 @@
 ---
 title: For All Mankind
+description: "My favourite show, and why"
 date: 2026-03-29
 tags:
   - evergreen
