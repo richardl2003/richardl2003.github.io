@@ -13,13 +13,29 @@ import {
 import { Fonts, resolveFonts, resolveFontSpecs, withFallbackFonts } from "./fonts"
 import { GENERATED_FILE, renderFontMetrics } from "./generate-font-metrics"
 
-describe("metric-adjusted fallback fonts", () => {
-  test("the committed metrics table is what the generator produces (npm run generate-font-metrics)", async () => {
-    assert.strictEqual(fs.readFileSync(GENERATED_FILE, "utf8"), await renderFontMetrics())
-  })
+const require = createRequire(import.meta.url)
 
-  test("the table matches @capsizecss/metrics", () => {
-    const require = createRequire(import.meta.url)
+// This site leaves out @capsizecss/metrics: its 30,000 files made deploys slow. To run the tests that
+// compare the generated table with it: `npm install --no-save @capsizecss/metrics@4.5.0`.
+const skip = (() => {
+  try {
+    require.resolve("@capsizecss/metrics/package.json")
+    return false
+  } catch {
+    return "@capsizecss/metrics is not installed"
+  }
+})()
+
+describe("metric-adjusted fallback fonts", () => {
+  test(
+    "the committed metrics table is what the generator produces (npm run generate-font-metrics)",
+    { skip },
+    async () => {
+      assert.strictEqual(fs.readFileSync(GENERATED_FILE, "utf8"), await renderFontMetrics())
+    },
+  )
+
+  test("the table matches @capsizecss/metrics", { skip }, () => {
     for (const [module, family] of [
       ["schibstedGrotesk", "Schibsted Grotesk"],
       ["iBMPlexMono", "IBM Plex Mono"],
